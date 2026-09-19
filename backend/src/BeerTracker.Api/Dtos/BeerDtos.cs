@@ -10,14 +10,15 @@ public record BeerDto(
     decimal? Abv,
     int Rating,
     string Notes,
-    DateOnly TastedOn);
+    DateOnly TastedOn,
+    decimal? Fee);
 
 public class BeerWriteDto
 {
     [Required, MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 
-    [Required, MaxLength(200)]
+    [MaxLength(200)]
     public string Brewery { get; set; } = string.Empty;
 
     [MaxLength(100)]
@@ -33,4 +34,7 @@ public class BeerWriteDto
     public string Notes { get; set; } = string.Empty;
 
     public DateOnly TastedOn { get; set; }
+
+    [Range(0, 100000)]
+    public decimal? Fee { get; set; }
 }

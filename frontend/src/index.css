@@ -9,6 +9,12 @@
   --star: #d4a017;
   --danger: #b3261e;
 
+  --heat-0: #e6ddd0;
+  --heat-1: #cfa85c;
+  --heat-2: #bf8e38;
+  --heat-3: #a86a18;
+  --heat-4: #7f4408;
+
   font: 16px/145% system-ui, "Segoe UI", Roboto, sans-serif;
   color-scheme: light dark;
   color: var(--text);
@@ -27,6 +33,12 @@
     --accent: #d98a3d;
     --accent-hover: #e6a35f;
     --star: #e0b23a;
+
+    --heat-0: #3a332a;
+    --heat-1: #5c4526;
+    --heat-2: #8a642f;
+    --heat-3: #c1893c;
+    --heat-4: #e6a35f;
   }
 }
 

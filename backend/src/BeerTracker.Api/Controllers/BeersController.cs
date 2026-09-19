@@ -45,6 +45,7 @@ public class BeersController(BeerTrackerDbContext db) : ControllerBase
             Rating = input.Rating,
             Notes = input.Notes,
             TastedOn = input.TastedOn,
+            Fee = input.Fee,
         };
 
         db.Beers.Add(beer);
@@ -69,6 +70,7 @@ public class BeersController(BeerTrackerDbContext db) : ControllerBase
         beer.Rating = input.Rating;
         beer.Notes = input.Notes;
         beer.TastedOn = input.TastedOn;
+        beer.Fee = input.Fee;
 
         await db.SaveChangesAsync();
 
@@ -91,5 +93,5 @@ public class BeersController(BeerTrackerDbContext db) : ControllerBase
     }
 
     private static BeerDto ToDto(Beer beer) =>
-        new(beer.Id, beer.Name, beer.Brewery, beer.Style, beer.Abv, beer.Rating, beer.Notes, beer.TastedOn);
+        new(beer.Id, beer.Name, beer.Brewery, beer.Style, beer.Abv, beer.Rating, beer.Notes, beer.TastedOn, beer.Fee);
 }

@@ -10,4 +10,5 @@ public class Beer
     public int Rating { get; set; }
     public string Notes { get; set; } = string.Empty;
     public DateOnly TastedOn { get; set; }
+    public decimal? Fee { get; set; }
 }

@@ -1,34 +1,25 @@
 import { useState } from "react";
-import type { BeerInput } from "../types/beer";
+import type { Beer, BeerInput } from "../types/beer";
 import { StarRating } from "./StarRating";
 
 interface BeerFormProps {
+  initialValue: Beer;
+  financeEnabled: boolean;
   onSubmit: (beer: BeerInput) => void;
   onCancel: () => void;
 }
 
-const emptyForm: BeerInput = {
-  name: "",
-  brewery: "",
-  style: "",
-  abv: null,
-  rating: 0,
-  notes: "",
-  tastedOn: new Date().toISOString().slice(0, 10),
-};
-
-export function BeerForm({ onSubmit, onCancel }: BeerFormProps) {
-  const [form, setForm] = useState<BeerInput>(emptyForm);
+export function BeerForm({ initialValue, financeEnabled, onSubmit, onCancel }: BeerFormProps) {
+  const [form, setForm] = useState<BeerInput>(initialValue);
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     onSubmit(form);
-    setForm(emptyForm);
   }
 
   return (
     <form className="beer-form" onSubmit={handleSubmit}>
-      <h2>Add a beer</h2>
+      <h2>Edit drink</h2>
 
       <label>
         Name
@@ -42,7 +33,6 @@ export function BeerForm({ onSubmit, onCancel }: BeerFormProps) {
       <label>
         Brewery
         <input
-          required
           value={form.brewery}
           onChange={(e) => setForm({ ...form, brewery: e.target.value })}
         />
@@ -85,6 +75,25 @@ export function BeerForm({ onSubmit, onCancel }: BeerFormProps) {
         <StarRating value={form.rating} onChange={(rating) => setForm({ ...form, rating })} />
       </label>
 
+      {financeEnabled && (
+        <label>
+          Fee
+          <div className="fee-prompt__input">
+            <span>$</span>
+            <input
+              type="number"
+              inputMode="decimal"
+              step="0.01"
+              min="0"
+              value={form.fee ?? ""}
+              onChange={(e) =>
+                setForm({ ...form, fee: e.target.value === "" ? null : Number(e.target.value) })
+              }
+            />
+          </div>
+        </label>
+      )}
+
       <label>
         Notes
         <textarea
@@ -99,7 +108,7 @@ export function BeerForm({ onSubmit, onCancel }: BeerFormProps) {
           Cancel
         </button>
         <button type="submit" className="button">
-          Save beer
+          Save
         </button>
       </div>
     </form>

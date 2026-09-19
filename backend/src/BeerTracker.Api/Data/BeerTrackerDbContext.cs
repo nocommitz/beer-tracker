@@ -16,6 +16,7 @@ public class BeerTrackerDbContext(DbContextOptions<BeerTrackerDbContext> options
             entity.Property(b => b.Style).HasMaxLength(100);
             entity.Property(b => b.Abv).HasColumnType("decimal(4,1)");
             entity.Property(b => b.Notes).HasMaxLength(2000);
+            entity.Property(b => b.Fee).HasColumnType("decimal(10,2)");
         });
     }
 }

@@ -1,6 +1,13 @@
 # beer-tracker
 
-A personal beer log: add beers you've tried, rate them, and jot down tasting notes.
+A personal beer log. Tap the big **Add drink** button to instantly log a drink, then
+tap any card later to fill in its name, brewery, style, rating, and notes. The
+hamburger menu (top left) has:
+
+- **Reports** — a dashboard with stat tiles, a GitHub-style calendar heat map of
+  your drinking activity, and (when Finance is on) a spend breakdown.
+- **Finance** — a toggle, stored in your browser, that turns cost tracking on/off.
+  When it's on, adding a drink asks for a fee, and drink cards/reports show cost data.
 
 **Stack**
 
@@ -70,7 +77,16 @@ beer-tracker/
 └── frontend/
     └── src/
         ├── api/beerApi.ts
-        ├── components/ (BeerForm, BeerList, BeerCard, StarRating)
+        ├── context/FinanceContext.tsx     # localStorage-backed finance on/off
+        ├── hooks/useBeers.ts
+        ├── lib/beerStats.ts               # stats + heat map data for Reports
+        ├── pages/ (Home, Reports)
+        ├── components/
+        │   ├── Header.tsx                 # hamburger menu (Reports link, Finance toggle)
+        │   ├── AddDrinkButton.tsx / FeePrompt.tsx
+        │   ├── BeerForm.tsx / BeerList.tsx / BeerCard.tsx / StarRating.tsx
+        │   ├── CalendarHeatmap.tsx / MonthlySpendChart.tsx / StatTile.tsx
+        │   └── Modal.tsx
         ├── types/beer.ts
         └── App.tsx
 ```

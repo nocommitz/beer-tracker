@@ -7,6 +7,7 @@ export interface Beer {
   rating: number;
   notes: string;
   tastedOn: string;
+  fee: number | null;
 }
 
 export type BeerInput = Omit<Beer, "id">;
